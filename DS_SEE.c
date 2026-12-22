@@ -94,64 +94,170 @@
 
 
 
+// #include <stdio.h>
+// #include <stdlib.h>
+
+// typedef struct Node {
+//     int vertex;
+//     struct Node *next;
+// } Node;
+
+// int matrix[50][50];
+// Node *adj[50];
+
+// void addEdge(int u, int v) {
+//     /* adjacency matrix (undirected: set both) */
+//     matrix[u][v] = 1;
+//     matrix[v][u] = 1;
+
+//     /* adjacency list: insert at beginning of each list */
+//     Node *newNode = (Node*)malloc(sizeof(Node));
+//     newNode->vertex = v;
+//     newNode->next = adj[u];
+//     adj[u] = newNode;
+
+//     newNode = (Node*)malloc(sizeof(Node));
+//     newNode->vertex = u;
+//     newNode->next = adj[v];
+//     adj[v] = newNode;
+// }
+
+// int main() {
+//     int V, E, u, v;
+
+//     scanf("%d %d", &V, &E);
+
+//     for (int i = 0; i < V; i++)
+//         adj[i] = NULL;
+
+//     for (int i = 0; i < E; i++) {
+//         scanf("%d %d", &u, &v);
+//         addEdge(u, v);
+//     }
+
+//     printf("Adjacency Matrix:\n");
+//     for (int i = 0; i < V; i++) {
+//         for (int j = 0; j < V; j++)
+//             printf("%d ", matrix[i][j]);
+//         printf("\n");
+//     }
+
+//     printf("Adjacency List:\n");
+//     for (int i = 0; i < V; i++) {
+//         printf("%d:", i);
+//         Node *temp = adj[i];
+//         while (temp != NULL) {
+//             printf(" %d", temp->vertex);
+//             temp = temp->next;
+//         }
+//         printf("\n");
+//     }
+
+//     return 0;
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #include <stdio.h>
 #include <stdlib.h>
 
 typedef struct Node {
-    int vertex;
-    struct Node *next;
+    int data;
+    struct Node *left;
+    struct Node *right;
 } Node;
 
-int matrix[50][50];
-Node *adj[50];
-
-void addEdge(int u, int v) {
-    /* adjacency matrix (undirected: set both) */
-    matrix[u][v] = 1;
-    matrix[v][u] = 1;
-
-    /* adjacency list: insert at beginning of each list */
+Node* createNode(int value) {
     Node *newNode = (Node*)malloc(sizeof(Node));
-    newNode->vertex = v;
-    newNode->next = adj[u];
-    adj[u] = newNode;
+    newNode->data = value;
+    newNode->left = NULL;
+    newNode->right = NULL;
+    return newNode;
+}
 
-    newNode = (Node*)malloc(sizeof(Node));
-    newNode->vertex = u;
-    newNode->next = adj[v];
-    adj[v] = newNode;
+Node* insert(Node *root, int value) {
+    if (root == NULL)
+        return createNode(value);
+    if (value < root->data)
+        root->left = insert(root->left, value);
+    else
+        root->right = insert(root->right, value);
+    return root;
+}
+
+void inorder(Node *root) {
+    if (root == NULL)
+        return;
+    inorder(root->left);
+    printf("%d ", root->data);
+    inorder(root->right);
+}
+
+void preorder(Node *root) {
+    if (root == NULL)
+        return;
+    printf("%d ", root->data);
+    preorder(root->left);
+    preorder(root->right);
+}
+
+void postorder(Node *root) {
+    if (root == NULL)
+        return;
+    postorder(root->left);
+    postorder(root->right);
+    printf("%d ", root->data);
 }
 
 int main() {
-    int V, E, u, v;
+    Node *root = NULL;
+    int n, x;
 
-    scanf("%d %d", &V, &E);
-
-    for (int i = 0; i < V; i++)
-        adj[i] = NULL;
-
-    for (int i = 0; i < E; i++) {
-        scanf("%d %d", &u, &v);
-        addEdge(u, v);
+    scanf("%d", &n);
+    while (n--) {
+        scanf("%d", &x);
+        root = insert(root, x);
     }
 
-    printf("Adjacency Matrix:\n");
-    for (int i = 0; i < V; i++) {
-        for (int j = 0; j < V; j++)
-            printf("%d ", matrix[i][j]);
-        printf("\n");
-    }
-
-    printf("Adjacency List:\n");
-    for (int i = 0; i < V; i++) {
-        printf("%d:", i);
-        Node *temp = adj[i];
-        while (temp != NULL) {
-            printf(" %d", temp->vertex);
-            temp = temp->next;
-        }
-        printf("\n");
-    }
+    inorder(root);
+    printf("\n");
+    preorder(root);
+    printf("\n");
+    postorder(root);
+    printf("\n");
 
     return 0;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
