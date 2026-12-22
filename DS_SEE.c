@@ -1,81 +1,157 @@
+// #include <stdio.h>
+// #include <stdlib.h>
+
+// typedef struct {
+//     char name[20];
+//     int year;
+// } Publisher;
+
+// typedef struct {
+//     int id;
+//     char title[30];
+//     float price;
+//     Publisher pub;
+// } Book;
+
+// void printBook(Book *b) {
+//     printf("ID: %d\n", b->id);
+//     printf("Title: %s\n", b->title);
+//     printf("Price: %.2f\n", b->price);
+//     printf("Publisher: %s (%d)\n", b->pub.name, b->pub.year);
+// }
+
+// void printAllBooks(Book *books, int n) {
+//     for (int i = 0; i < n; i++) {
+//         printf("\nBook %d\n", i + 1);
+//         printBook(&books[i]);
+//     }
+// }
+
+// Book* findMaxBook(Book *books, int n) {
+//     Book *max = &books[0];
+//     for (int i = 1; i < n; i++)
+//         if (books[i].price > max->price)
+//             max = &books[i];
+//     return max;
+// }
+
+// Book* findMinBook(Book *books, int n) {
+//     Book *min = &books[0];
+//     for (int i = 1; i < n; i++)
+//         if (books[i].price < min->price)
+//             min = &books[i];
+//     return min;
+// }
+
+// int main() {
+//     int n;
+
+//     printf("Enter number of books: ");
+//     scanf("%d", &n);
+
+//     Book *books = (Book*)malloc(n * sizeof(Book));
+
+//     for (int i = 0; i < n; i++) {
+//         printf("\nEnter details of book %d\n", i + 1);
+//         printf("ID: ");
+//         scanf("%d", &books[i].id);
+//         printf("Title: ");
+//         scanf(" %29[^\n]", books[i].title);
+//         printf("Price: ");
+//         scanf("%f", &books[i].price);
+//         printf("Publisher name: ");
+//         scanf(" %19[^\n]", books[i].pub.name);
+//         printf("Publisher year: ");
+//         scanf("%d", &books[i].pub.year);
+//     }
+
+//     printf("\n===== All Books =====");
+//     printAllBooks(books, n);
+
+//     Book *max = findMaxBook(books, n);
+//     printf("\n===== Costliest Book =====\n");
+//     printBook(max);
+
+//     Book *min = findMinBook(books, n);
+//     printf("\n===== Cheapest Book =====\n");
+//     printBook(min);
+
+//     free(books);
+//     return 0;
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct {
-    char name[20];
-    int year;
-} Publisher;
+typedef struct Node {
+    int vertex;
+    struct Node *next;
+} Node;
 
-typedef struct {
-    int id;
-    char title[30];
-    float price;
-    Publisher pub;
-} Book;
+int matrix[50][50];
+Node *adj[50];
 
-void printBook(Book *b) {
-    printf("ID: %d\n", b->id);
-    printf("Title: %s\n", b->title);
-    printf("Price: %.2f\n", b->price);
-    printf("Publisher: %s (%d)\n", b->pub.name, b->pub.year);
-}
+void addEdge(int u, int v) {
+    /* adjacency matrix (undirected: set both) */
+    matrix[u][v] = 1;
+    matrix[v][u] = 1;
 
-void printAllBooks(Book *books, int n) {
-    for (int i = 0; i < n; i++) {
-        printf("\nBook %d\n", i + 1);
-        printBook(&books[i]);
-    }
-}
+    /* adjacency list: insert at beginning of each list */
+    Node *newNode = (Node*)malloc(sizeof(Node));
+    newNode->vertex = v;
+    newNode->next = adj[u];
+    adj[u] = newNode;
 
-Book* findMaxBook(Book *books, int n) {
-    Book *max = &books[0];
-    for (int i = 1; i < n; i++)
-        if (books[i].price > max->price)
-            max = &books[i];
-    return max;
-}
-
-Book* findMinBook(Book *books, int n) {
-    Book *min = &books[0];
-    for (int i = 1; i < n; i++)
-        if (books[i].price < min->price)
-            min = &books[i];
-    return min;
+    newNode = (Node*)malloc(sizeof(Node));
+    newNode->vertex = u;
+    newNode->next = adj[v];
+    adj[v] = newNode;
 }
 
 int main() {
-    int n;
+    int V, E, u, v;
 
-    printf("Enter number of books: ");
-    scanf("%d", &n);
+    scanf("%d %d", &V, &E);
 
-    Book *books = (Book*)malloc(n * sizeof(Book));
+    for (int i = 0; i < V; i++)
+        adj[i] = NULL;
 
-    for (int i = 0; i < n; i++) {
-        printf("\nEnter details of book %d\n", i + 1);
-        printf("ID: ");
-        scanf("%d", &books[i].id);
-        printf("Title: ");
-        scanf(" %29[^\n]", books[i].title);
-        printf("Price: ");
-        scanf("%f", &books[i].price);
-        printf("Publisher name: ");
-        scanf(" %19[^\n]", books[i].pub.name);
-        printf("Publisher year: ");
-        scanf("%d", &books[i].pub.year);
+    for (int i = 0; i < E; i++) {
+        scanf("%d %d", &u, &v);
+        addEdge(u, v);
     }
 
-    printf("\n===== All Books =====");
-    printAllBooks(books, n);
+    printf("Adjacency Matrix:\n");
+    for (int i = 0; i < V; i++) {
+        for (int j = 0; j < V; j++)
+            printf("%d ", matrix[i][j]);
+        printf("\n");
+    }
 
-    Book *max = findMaxBook(books, n);
-    printf("\n===== Costliest Book =====\n");
-    printBook(max);
+    printf("Adjacency List:\n");
+    for (int i = 0; i < V; i++) {
+        printf("%d:", i);
+        Node *temp = adj[i];
+        while (temp != NULL) {
+            printf(" %d", temp->vertex);
+            temp = temp->next;
+        }
+        printf("\n");
+    }
 
-    Book *min = findMinBook(books, n);
-    printf("\n===== Cheapest Book =====\n");
-    printBook(min);
-
-    free(books);
     return 0;
 }
