@@ -261,58 +261,131 @@
 
 
 
-#include<stdio.h>
-#include<string.h>
-#include<stdlib.h>
+// #include<stdio.h>
+// #include<string.h>
+// #include<stdlib.h>
 
-typedef struct Node {
-    int data;
-    struct Node *next;
-} Node;
+// typedef struct Node {
+//     int data;
+//     struct Node *next;
+// } Node;
 
-Node *front = NULL;
-Node *rear = NULL;
+// Node *front = NULL;
+// Node *rear = NULL;
+
+// void enqueue(int value) {
+//     Node *newNode = (Node*)malloc(sizeof(Node));
+//     newNode->data = value;
+//     newNode->next = NULL;
+
+//     if (rear == NULL) {
+//         front = rear = newNode;
+//         return;
+//     }
+//     rear->next = newNode;
+//     rear = newNode;
+// }
+
+// void dequeue() {
+//     if (front == NULL) {
+//         printf("Queue Underflow\n");
+//         return;
+//     }
+//     Node *temp = front;
+//     printf("%d\n", temp->data);
+//     front = front->next;
+//     if (front == NULL)
+//         rear = NULL;
+//     free(temp);
+// }
+
+// void peek() {
+//     if (front == NULL) {
+//         printf("Queue Underflow\n");
+//         return;
+//     }
+//     printf("%d\n", front->data);
+// }
+
+// int main() {
+//     int n, x;
+//     char op[10];
+
+//     scanf("%d", &n);
+
+//     while (n--) {
+//         scanf("%s", op);
+
+//         if (strcmp(op, "ENQUEUE") == 0) {
+//             scanf("%d", &x);
+//             enqueue(x);
+//         }
+//         else if (strcmp(op, "DEQUEUE") == 0)
+//             dequeue();
+//         else if (strcmp(op, "PEEK") == 0)
+//             peek();
+//     }
+//     return 0;
+// }
+
+
+
+
+
+
+
+
+
+
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int *queue;
+int front = 0, count = 0, capacity;
 
 void enqueue(int value) {
-    Node *newNode = (Node*)malloc(sizeof(Node));
-    newNode->data = value;
-    newNode->next = NULL;
-
-    if (rear == NULL) {
-        front = rear = newNode;
+    if (count == capacity) {
+        printf("Queue Overflow\n");
         return;
     }
-    rear->next = newNode;
-    rear = newNode;
+    queue[(front + count) % capacity] = value;
+    count++;
 }
 
 void dequeue() {
-    if (front == NULL) {
+    if (count == 0) {
         printf("Queue Underflow\n");
         return;
     }
-    Node *temp = front;
-    printf("%d\n", temp->data);
-    front = front->next;
-    if (front == NULL)
-        rear = NULL;
-    free(temp);
+    printf("%d\n", queue[front]);
+    front = (front + 1) % capacity;
+    count--;
 }
 
 void peek() {
-    if (front == NULL) {
+    if (count == 0) {
         printf("Queue Underflow\n");
         return;
     }
-    printf("%d\n", front->data);
+    printf("%d\n", queue[front]);
+}
+
+void display() {
+    for (int i = 0; i < count; i++)
+        printf("%d -> ", queue[(front + i) % capacity]);
+    printf("REAR\n");
 }
 
 int main() {
     int n, x;
     char op[10];
 
-    scanf("%d", &n);
+    scanf("%d", &capacity);
+    queue = (int*)malloc(capacity * sizeof(int));
 
+    scanf("%d", &n);
     while (n--) {
         scanf("%s", op);
 
@@ -325,5 +398,8 @@ int main() {
         else if (strcmp(op, "PEEK") == 0)
             peek();
     }
+
+    display();
+    free(queue);
     return 0;
 }
