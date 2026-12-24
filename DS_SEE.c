@@ -175,89 +175,155 @@
 
 
 
-#include <stdio.h>
-#include <stdlib.h>
+// #include <stdio.h>
+// #include <stdlib.h>
+
+// typedef struct Node {
+//     int data;
+//     struct Node *left;
+//     struct Node *right;
+// } Node;
+
+// Node* createNode(int value) {
+//     Node *newNode = (Node*)malloc(sizeof(Node));
+//     newNode->data = value;
+//     newNode->left = NULL;
+//     newNode->right = NULL;
+//     return newNode;
+// }
+
+// Node* insert(Node *root, int value) {
+//     if (root == NULL)
+//         return createNode(value);
+//     if (value < root->data)
+//         root->left = insert(root->left, value);
+//     else
+//         root->right = insert(root->right, value);
+//     return root;
+// }
+
+// void inorder(Node *root) {
+//     if (root == NULL)
+//         return;
+//     inorder(root->left);
+//     printf("%d ", root->data);
+//     inorder(root->right);
+// }
+
+// void preorder(Node *root) {
+//     if (root == NULL)
+//         return;
+//     printf("%d ", root->data);
+//     preorder(root->left);
+//     preorder(root->right);
+// }
+
+// void postorder(Node *root) {
+//     if (root == NULL)
+//         return;
+//     postorder(root->left);
+//     postorder(root->right);
+//     printf("%d ", root->data);
+// }
+
+// int main() {
+//     Node *root = NULL;
+//     int n, x;
+
+//     scanf("%d", &n);
+//     while (n--) {
+//         scanf("%d", &x);
+//         root = insert(root, x);
+//     }
+
+//     inorder(root);
+//     printf("\n");
+//     preorder(root);
+//     printf("\n");
+//     postorder(root);
+//     printf("\n");
+
+//     return 0;
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include<stdio.h>
+#include<string.h>
+#include<stdlib.h>
 
 typedef struct Node {
     int data;
-    struct Node *left;
-    struct Node *right;
+    struct Node *next;
 } Node;
 
-Node* createNode(int value) {
+Node *front = NULL;
+Node *rear = NULL;
+
+void enqueue(int value) {
     Node *newNode = (Node*)malloc(sizeof(Node));
     newNode->data = value;
-    newNode->left = NULL;
-    newNode->right = NULL;
-    return newNode;
-}
+    newNode->next = NULL;
 
-Node* insert(Node *root, int value) {
-    if (root == NULL)
-        return createNode(value);
-    if (value < root->data)
-        root->left = insert(root->left, value);
-    else
-        root->right = insert(root->right, value);
-    return root;
-}
-
-void inorder(Node *root) {
-    if (root == NULL)
+    if (rear == NULL) {
+        front = rear = newNode;
         return;
-    inorder(root->left);
-    printf("%d ", root->data);
-    inorder(root->right);
+    }
+    rear->next = newNode;
+    rear = newNode;
 }
 
-void preorder(Node *root) {
-    if (root == NULL)
+void dequeue() {
+    if (front == NULL) {
+        printf("Queue Underflow\n");
         return;
-    printf("%d ", root->data);
-    preorder(root->left);
-    preorder(root->right);
+    }
+    Node *temp = front;
+    printf("%d\n", temp->data);
+    front = front->next;
+    if (front == NULL)
+        rear = NULL;
+    free(temp);
 }
 
-void postorder(Node *root) {
-    if (root == NULL)
+void peek() {
+    if (front == NULL) {
+        printf("Queue Underflow\n");
         return;
-    postorder(root->left);
-    postorder(root->right);
-    printf("%d ", root->data);
+    }
+    printf("%d\n", front->data);
 }
 
 int main() {
-    Node *root = NULL;
     int n, x;
+    char op[10];
 
     scanf("%d", &n);
+
     while (n--) {
-        scanf("%d", &x);
-        root = insert(root, x);
+        scanf("%s", op);
+
+        if (strcmp(op, "ENQUEUE") == 0) {
+            scanf("%d", &x);
+            enqueue(x);
+        }
+        else if (strcmp(op, "DEQUEUE") == 0)
+            dequeue();
+        else if (strcmp(op, "PEEK") == 0)
+            peek();
     }
-
-    inorder(root);
-    printf("\n");
-    preorder(root);
-    printf("\n");
-    postorder(root);
-    printf("\n");
-
     return 0;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
